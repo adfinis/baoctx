@@ -14,6 +14,7 @@ A CLI tool to manage context profiles for [OpenBao](https://openbao.org). This a
    - **Debian/Ubuntu**: `sudo apt install baoctx-<version>.deb`
    - **Fedora/RHEL**: `sudo dnf install baoctx-<version>.rpm`
    - **Arch Linux (AUR)**: `yay -S baoctx-bin`.
+   - **Nix**: `nix run github:adfinis/baoctx/nix`, or use `github:adfinis/baoctx/nix` as a flake input (see the [`nix` branch](https://github.com/adfinis/baoctx/tree/nix)).
 
 
 ### Example use case
