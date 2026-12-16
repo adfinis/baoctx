@@ -9,28 +9,28 @@
 let
   inherit (stdenvNoCC.hostPlatform) system;
   shaMap = {
-    x86_64-linux = "0zdgxrk4zwwhjsdi5my8cii7ii6f5pdihvjn7z71q122slr4z4w6";
-    aarch64-linux = "0gqz4h1jnp42pk5vaq8imbgasw4wfjx59ssyjhzaa2ddsvpi7bsq";
-    x86_64-darwin = "05q29cdv3qisvldhzmnz5i3yq2qwv9g1rirxpppds2br1yc40v1d";
-    aarch64-darwin = "0298159nyzgfb5l8dwyl0n6zkjpd0yivg4ivm7h9ymmn97fh7zmx";
+    x86_64-linux = "0i62sgiwi3jjjy7m6pfzacv6m34k46q18w7h2dvm3pafzlpj4j5m";
+    aarch64-linux = "1rpvsh651cgimvh4sfgsvf4g59wlapz2l4y69d41z4q93cgp4cp8";
+    x86_64-darwin = "1875ph7i5q74wgppyf88ymb1h5z3h5mq6njb2jgch21w35187svh";
+    aarch64-darwin = "1xjnp7na4vfw4132b106qb05w8wrlgfddb9pc6zs0hcgyvxzpcba";
   };
 
   urlMap = {
-    x86_64-linux = "https://github.com/adfinis/baoctx/releases/download/v1.0.2/baoctx-v1.0.2-linux-amd64.tar.gz";
-    aarch64-linux = "https://github.com/adfinis/baoctx/releases/download/v1.0.2/baoctx-v1.0.2-linux-arm64.tar.gz";
-    x86_64-darwin = "https://github.com/adfinis/baoctx/releases/download/v1.0.2/baoctx-v1.0.2-darwin-amd64.tar.gz";
-    aarch64-darwin = "https://github.com/adfinis/baoctx/releases/download/v1.0.2/baoctx-v1.0.2-darwin-arm64.tar.gz";
+    x86_64-linux = "https://github.com/adfinis/baoctx/releases/download/v1.0.3/baoctx-v1.0.3-linux-amd64.tar.gz";
+    aarch64-linux = "https://github.com/adfinis/baoctx/releases/download/v1.0.3/baoctx-v1.0.3-linux-arm64.tar.gz";
+    x86_64-darwin = "https://github.com/adfinis/baoctx/releases/download/v1.0.3/baoctx-v1.0.3-darwin-amd64.tar.gz";
+    aarch64-darwin = "https://github.com/adfinis/baoctx/releases/download/v1.0.3/baoctx-v1.0.3-darwin-arm64.tar.gz";
   };
   sourceRootMap = {
-    x86_64-linux = "baoctx-v1.0.2-linux-amd64";
-    aarch64-linux = "baoctx-v1.0.2-linux-arm64";
-    x86_64-darwin = "baoctx-v1.0.2-darwin-amd64";
-    aarch64-darwin = "baoctx-v1.0.2-darwin-arm64";
+    x86_64-linux = "baoctx-v1.0.3-linux-amd64";
+    aarch64-linux = "baoctx-v1.0.3-linux-arm64";
+    x86_64-darwin = "baoctx-v1.0.3-darwin-amd64";
+    aarch64-darwin = "baoctx-v1.0.3-darwin-arm64";
   };
 in
 stdenvNoCC.mkDerivation {
   pname = "baoctx";
-  version = "1.0.2";
+  version = "1.0.3";
   src = fetchurl {
     url = urlMap.${system};
     sha256 = shaMap.${system};
