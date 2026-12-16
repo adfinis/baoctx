@@ -97,6 +97,29 @@ aurs:
       mkdir -pv "${pkgdir}/usr/share/doc/{{ .ProjectName }}/"
       install -Dm644 README* "${pkgdir}/usr/share/doc/{{ .ProjectName }}/"
 
+nix:
+  - name: baoctx
+    repository:
+      owner: adfinis
+      name: baoctx
+      branch: nix
+      token: "{{ .Env.GITHUB_TOKEN }}"
+    path: package.nix
+    commit_author:
+      name: github-actions[bot]
+      email: 41898282+github-actions[bot]@users.noreply.github.com
+    commit_msg_template: "chore(nix): update {{ .ProjectName }} to {{ .Tag }}"
+    homepage: "https://github.com/adfinis/baoctx"
+    description: "A CLI tool to manage context profiles for OpenBao"
+    license: "asl20"
+    main_program: baoctx
+    extra_install: |-
+      installShellCompletion --cmd baoctx \
+        --bash ./completions/baoctx.bash \
+        --zsh ./completions/baoctx.zsh \
+        --fish ./completions/baoctx.fish
+      installManPage ./manpages/baoctx.1.gz
+
 snapshot:
   version_template: "{{ incpatch .Version }}-devel"
 
